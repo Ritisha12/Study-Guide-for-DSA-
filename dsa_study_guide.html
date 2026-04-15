@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFWRENG 2C03 — Post-Midterm Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Literata:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #141414;
+    --bg3: #1c1c1c;
+    --bg4: #252525;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0ede6;
+    --text2: #a8a49c;
+    --text3: #6b6762;
+    --accent: #e8c547;
+    --accent2: #d4b040;
+    --accent-dim: rgba(232,197,71,0.12);
+    --teal: #4ecdc4;
+    --teal-dim: rgba(78,205,196,0.12);
+    --coral: #ff6b6b;
+    --coral-dim: rgba(255,107,107,0.12);
+    --purple: #b39ddb;
+    --purple-dim: rgba(179,157,219,0.12);
+    --green: #69c97d;
+    --green-dim: rgba(105,201,125,0.12);
+    --blue: #64b5f6;
+    --blue-dim: rgba(100,181,246,0.12);
+    --orange: #ffab40;
+    --orange-dim: rgba(255,171,64,0.12);
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Literata', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 3rem 2rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    color: var(--text2);
+    font-size: 15px;
+    font-style: italic;
+  }
+  .exam-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--coral-dim);
+    border: 1px solid var(--coral);
+    color: var(--coral);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-top: 1rem;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 2rem;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 4rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .week-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+
+  /* CARDS */
+  .cards { display: grid; gap: 16px; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 640px) { .cards-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+  }
+  .card-accent-yellow { border-left: 3px solid var(--accent); }
+  .card-accent-teal { border-left: 3px solid var(--teal); }
+  .card-accent-coral { border-left: 3px solid var(--coral); }
+  .card-accent-purple { border-left: 3px solid var(--purple); }
+  .card-accent-green { border-left: 3px solid var(--green); }
+  .card-accent-blue { border-left: 3px solid var(--blue); }
+  .card-accent-orange { border-left: 3px solid var(--orange); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .card-title.yellow { color: var(--accent); }
+  .card-title.teal { color: var(--teal); }
+  .card-title.coral { color: var(--coral); }
+  .card-title.purple { color: var(--purple); }
+  .card-title.green { color: var(--green); }
+  .card-title.blue { color: var(--blue); }
+  .card-title.orange { color: var(--orange); }
+
+  .card p { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 0.5rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--text); font-weight: 500; }
+
+  /* ALGO BOX */
+  .algo {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .algo-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+  }
+  .algo pre {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .algo pre .kw { color: var(--coral); }
+  .algo pre .fn { color: var(--teal); }
+  .algo pre .cm { color: var(--text3); font-style: italic; }
+  .algo pre .num { color: var(--accent); }
+
+  /* COMPLEXITY TABLE */
+  .complexity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 1rem 0;
+  }
+  .complexity-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .complexity-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+  .complexity-table tr:last-child td { border-bottom: none; }
+  .complexity-table td:first-child { color: var(--text); font-weight: 500; }
+  .o-n2 { color: var(--coral) !important; }
+  .o-nlogn { color: var(--green) !important; }
+  .o-n { color: var(--teal) !important; }
+  .o-logn { color: var(--blue) !important; }
+  .o-1 { color: var(--accent) !important; }
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .badge-yes { background: var(--green-dim); color: var(--green); }
+  .badge-no { background: var(--coral-dim); color: var(--coral); }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--accent-dim);
+    border: 1px solid rgba(232,197,71,0.3);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 14px;
+    color: var(--text2);
+  }
+  .callout strong { color: var(--accent); }
+  .callout-info {
+    background: var(--teal-dim);
+    border-color: rgba(78,205,196,0.3);
+  }
+  .callout-info strong { color: var(--teal); }
+  .callout-warn {
+    background: var(--coral-dim);
+    border-color: rgba(255,107,107,0.3);
+  }
+  .callout-warn strong { color: var(--coral); }
+
+  /* STEP LIST */
+  .steps { list-style: none; margin: 0.75rem 0; }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--text2);
+  }
+  .steps li .step-n {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .steps li strong { color: var(--text); font-weight: 500; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* INLINE CODE */
+  code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--bg4);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--teal);
+  }
+
+  /* ANALOGY BOX */
+  .analogy {
+    background: var(--bg3);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text2);
+    border-left: 3px solid var(--purple);
+  }
+  .analogy::before {
+    content: "💡 Think of it this way: ";
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--purple);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  /* CHEAT SHEET */
+  .cheat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 12px;
+  }
+  .cheat-row:last-child { border-bottom: none; }
+  .cheat-row .label { color: var(--text2); flex: 1; }
+  .cheat-row .value { color: var(--text); font-family: 'DM Mono', monospace; font-size: 11px; text-align: right; }
+
+  /* SECTION HIDE */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  /* BFS/DFS compare */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-label">SFWRENG 2C03 · McMaster University · Winter 2026</p>
+  <h1>Post-Midterm<br><span>Study Guide</span></h1>
+  <p class="header-sub">Weeks 9–12 · Sorting, Graphs, Shortest Paths & Spanning Trees</p>
+  <div class="exam-pill">⚡ Exam: Thursday April 16 · 12:30–3:00 pm · IWC 3</div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('sorting')">Week 9: Sorting</button>
+    <button class="nav-btn" onclick="show('graphs')">Week 10: Graphs</button>
+    <button class="nav-btn" onclick="show('digraphs')">Week 11: Digraphs</button>
+    <button class="nav-btn" onclick="show('mst')">Week 12: MST</button>
+    <button class="nav-btn" onclick="show('cheatsheet')">Cheat Sheet</button>
+  </div>
+</nav>
+
+<div class="content">
+
+<!-- ══════════════════ WEEK 9: SORTING ══════════════════ -->
+<div class="section active" id="sorting">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Sorting Algorithms</h2>
+    <span class="week-tag">Week 9</span>
+  </div>
+
+  <h3>The Big Picture</h3>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:1rem;">You need to know 6 sorting algorithms. Here's how they stack up:</p>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="complexity-table" style="margin:0;">
+      <thead>
+        <tr>
+          <th>Algorithm</th>
+          <th>Best</th>
+          <th>Average</th>
+          <th>Worst</th>
+          <th>In-place</th>
+          <th>Stable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Selection Sort</td>
+          <td class="o-n2">O(n²)</td>
+          <td class="o-n2">O(n²)</td>
+          <td class="o-n2">O(n²)</td>
+          <td><span class="badge badge-yes">yes</span></td>
+          <td><span class="badge badge-no">no</span></td>
+        </tr>
+        <tr>
+          <td>Insertion Sort</td>
+          <td class="o-n">O(n)</td>
+          <td class="o-n2">O(n²)</td>
+          <td class="o-n2">O(n²)</td>
+          <td><span class="badge badge-yes">yes</span></td>
+          <td><span class="badge badge-yes">yes</span></td>
+        </tr>
+        <tr>
+          <td>Heap Sort</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td><span class="badge badge-yes">yes</span></td>
+          <td><span class="badge badge-no">no</span></td>
+        </tr>
+        <tr>
+          <td>Merge Sort</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td><span class="badge badge-no">no</span></td>
+          <td><span class="badge badge-yes">yes</span></td>
+        </tr>
+        <tr>
+          <td>Quick Sort</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td class="o-nlogn">O(n log n)</td>
+          <td class="o-n2">O(n²)</td>
+          <td><span class="badge badge-yes">yes</span></td>
+          <td><span class="badge badge-no">no</span></td>
+        </tr>
+        <tr>
+          <td>Radix Sort</td>
+          <td class="o-n">O(wn)</td>
+          <td class="o-n">O(wn)</td>
+          <td class="o-n">O(wn)</td>
+          <td><span class="badge badge-no">no</span></td>
+          <td><span class="badge badge-yes">yes</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="margin-top:1rem;">
+    <strong>Key vocab:</strong> <strong>In-place</strong> = sorts within the original array (no extra array). <strong>Stable</strong> = equal elements keep their original order. Merge Sort uses O(n) extra space. Quick Sort is in-place but unstable.
+  </div>
+
+  <hr class="divider">
+
+  <h3>Merge Sort — Divide and Conquer</h3>
+  <div class="analogy">Like sorting a shuffled deck by splitting it in half repeatedly, sorting each half, then carefully merging them back together — always picking the smaller card from either pile.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-teal">
+      <p class="card-title teal">The Steps</p>
+      <ul class="steps">
+        <li><span class="step-n">1</span><span>If array has ≤ 1 element, it's already sorted — done!</span></li>
+        <li><span class="step-n">2</span><span>Split the array in half</span></li>
+        <li><span class="step-n">3</span><span>Recursively sort each half</span></li>
+        <li><span class="step-n">4</span><span>Merge the two sorted halves back together</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent-yellow">
+      <p class="card-title yellow">Key Properties</p>
+      <p>Time: <strong>O(n log n)</strong> always — the recursion tree has log n levels, each doing O(n) work</p>
+      <p>Space: <strong>O(n)</strong> — needs auxiliary arrays for merging</p>
+      <p>The <code>merge()</code> step is where all the real work happens — comparing and combining</p>
+    </div>
+  </div>
+
+  <div class="algo">
+    <p class="algo-label">Merge Sort Pseudocode</p>
+    <pre><span class="fn">mergeSort</span>(S):
+  <span class="kw">if</span> S.length < <span class="num">2</span>: <span class="kw">return</span>   <span class="cm">// base case: 0 or 1 elements</span>
+  mid = S.length // <span class="num">2</span>
+  S1 = copy(S, <span class="num">0</span>, mid)         <span class="cm">// left half</span>
+  S2 = copy(S, mid, n)          <span class="cm">// right half</span>
+  <span class="fn">mergeSort</span>(S1)               <span class="cm">// sort left</span>
+  <span class="fn">mergeSort</span>(S2)               <span class="cm">// sort right</span>
+  <span class="fn">merge</span>(S1, S2, S)            <span class="cm">// merge back together</span>
+
+<span class="fn">merge</span>(S1, S2, S):
+  i = <span class="num">0</span>, j = <span class="num">0</span>
+  <span class="kw">while</span> i + j < S.length:
+    <span class="kw">if</span> j == S2.length <span class="kw">or</span> (i < S1.length <span class="kw">and</span> S1[i] < S2[j]):
+      S[i+j] = S1[i]; i++    <span class="cm">// pick from left</span>
+    <span class="kw">else</span>:
+      S[i+j] = S2[j]; j++    <span class="cm">// pick from right</span></pre>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Quicksort — Partition and Conquer</h3>
+  <div class="analogy">Like organizing a messy table: pick any object as a "pivot", put everything smaller to its left, everything bigger to its right, then repeat on each side.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-coral">
+      <p class="card-title coral">The Steps</p>
+      <ul class="steps">
+        <li><span class="step-n">1</span><span>If array has ≤ 1 element, done!</span></li>
+        <li><span class="step-n">2</span><span>Choose a <strong>pivot</strong> element</span></li>
+        <li><span class="step-n">3</span><span><strong>Partition</strong>: move smaller items left, larger items right</span></li>
+        <li><span class="step-n">4</span><span>Recursively sort left and right sides</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent-orange">
+      <p class="card-title orange">Watch Out!</p>
+      <p>Worst case is <strong>O(n²)</strong> when the pivot always ends up at an extreme (e.g., already-sorted input)</p>
+      <p>Average case is <strong>O(n log n)</strong> with random pivot selection</p>
+      <p>In-place (no extra array needed), but <strong>not stable</strong></p>
+    </div>
+  </div>
+
+  <div class="algo">
+    <p class="algo-label">Quicksort Pseudocode</p>
+    <pre><span class="fn">quickSort</span>(S, lo, hi):
+  <span class="kw">if</span> lo >= hi: <span class="kw">return</span>         <span class="cm">// base case</span>
+  pivot_index = <span class="fn">partition</span>(S, lo, hi)
+  <span class="fn">quickSort</span>(S, lo, pivot_index - <span class="num">1</span>)  <span class="cm">// sort left</span>
+  <span class="fn">quickSort</span>(S, pivot_index + <span class="num">1</span>, hi)  <span class="cm">// sort right</span>
+
+<span class="fn">partition</span>(S, lo, hi):
+  pivot = S[hi]    <span class="cm">// pick last element as pivot</span>
+  i = lo - <span class="num">1</span>
+  <span class="kw">for</span> j = lo <span class="kw">to</span> hi - <span class="num">1</span>:
+    <span class="kw">if</span> S[j] <= pivot:
+      i++
+      swap(S[i], S[j])
+  swap(S[i+<span class="num">1</span>], S[hi])
+  <span class="kw">return</span> i + <span class="num">1</span></pre>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Radix Sort — Not Comparison-Based!</h3>
+  <div class="analogy">Like sorting mail by zip code — first sort by the last digit, then the second-to-last digit, and so on. You never "compare" the full numbers directly.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-purple">
+      <p class="card-title purple">The Idea</p>
+      <p>Sort digit by digit, <strong>least significant first</strong>, using buckets (queues) for each digit value (0 to R-1, where R = radix/base)</p>
+      <p>Works on integers, strings, tuples — anything with sortable digits/characters</p>
+    </div>
+    <div class="card card-accent-green">
+      <p class="card-title green">Complexity</p>
+      <p>Time: <strong>O(wn)</strong> where w = number of digits, n = items</p>
+      <p>If w is constant (independent of n) → <strong>O(n) time!</strong> — Breaks the O(n log n) comparison barrier</p>
+      <p>Space: <strong>O(n + R)</strong> — Not in-place, but stable</p>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <strong>Exam trap:</strong> Radix Sort only beats O(n log n) when w is a constant. If w grows with n (e.g., n-digit numbers), it can degrade to O(n²). The O(n log n) lower bound only applies to <em>comparison-based</em> sorting.
+  </div>
+
+  <div class="callout callout-info">
+    <strong>Lower bound theorem:</strong> Any comparison-based sorting algorithm requires at least Ω(n log n) comparisons in the worst case. This is why Merge Sort and Heap Sort are considered "optimal" for comparison sorts.
+  </div>
+</div>
+
+<!-- ══════════════════ WEEK 10: GRAPHS ══════════════════ -->
+<div class="section" id="graphs">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Graphs</h2>
+    <span class="week-tag">Week 10</span>
+  </div>
+
+  <h3>What Even Is a Graph?</h3>
+  <div class="analogy">A graph is just dots (vertices) connected by lines (edges). Think of a map of cities connected by roads, or a social network of people connected by friendships.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-teal">
+      <p class="card-title teal">Undirected Graph</p>
+      <p>Edges have <strong>no direction</strong> — if A connects to B, B also connects to A</p>
+      <p>Think: <em>Facebook friendships, roads</em></p>
+      <p><code>degree(v)</code> = number of edges on vertex v</p>
+      <p>Sum of all degrees = <strong>2m</strong> (each edge counted twice)</p>
+    </div>
+    <div class="card card-accent-coral">
+      <p class="card-title coral">Directed Graph (Digraph)</p>
+      <p>Edges have <strong>direction</strong> — A→B doesn't mean B→A</p>
+      <p>Think: <em>Twitter follows, one-way streets</em></p>
+      <p><code>in-degree(v)</code> = edges pointing IN, <code>out-degree(v)</code> = edges pointing OUT</p>
+      <p>Sum of all in-degrees = Sum of all out-degrees = m</p>
+    </div>
+  </div>
+
+  <h3>Key Definitions</h3>
+  <div class="cards" style="margin-top:0.5rem;">
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div>
+          <div class="cheat-row"><span class="label">Adjacent</span><span class="value" style="color:var(--text2);">connected by an edge</span></div>
+          <div class="cheat-row"><span class="label">Incident</span><span class="value" style="color:var(--text2);">edge touches a vertex</span></div>
+          <div class="cheat-row"><span class="label">Path</span><span class="value" style="color:var(--text2);">sequence of connected vertices</span></div>
+          <div class="cheat-row"><span class="label">Cycle</span><span class="value" style="color:var(--text2);">path that starts = ends</span></div>
+        </div>
+        <div>
+          <div class="cheat-row"><span class="label">Connected</span><span class="value" style="color:var(--text2);">path exists between any two vertices</span></div>
+          <div class="cheat-row"><span class="label">Simple graph</span><span class="value" style="color:var(--text2);">no self-loops, no parallel edges</span></div>
+          <div class="cheat-row"><span class="label">Forest</span><span class="value" style="color:var(--text2);">acyclic graph (no cycles)</span></div>
+          <div class="cheat-row"><span class="label">Tree</span><span class="value" style="color:var(--text2);">connected forest (n–1 edges)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Graph Representations</h3>
+  <p style="font-size:14px;color:var(--text2);margin-bottom:1rem;">Four ways to store a graph in memory — each has trade-offs:</p>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="complexity-table" style="margin:0;">
+      <thead>
+        <tr><th>Representation</th><th>getEdge</th><th>insertEdge</th><th>insertVertex</th><th>Space</th><th>Best for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Edge List</td>
+          <td class="o-n2">O(m)</td>
+          <td class="o-1">O(1)</td>
+          <td class="o-1">O(1)</td>
+          <td>O(n+m)</td>
+          <td style="color:var(--text2);font-size:12px;">simple, space-efficient</td>
+        </tr>
+        <tr>
+          <td>Adjacency Matrix</td>
+          <td class="o-1">O(1)</td>
+          <td class="o-1">O(1)</td>
+          <td class="o-n2">O(n²)</td>
+          <td class="o-n2">O(n²)</td>
+          <td style="color:var(--text2);font-size:12px;">dense graphs</td>
+        </tr>
+        <tr>
+          <td>Adjacency List</td>
+          <td>O(deg)</td>
+          <td class="o-1">O(1)</td>
+          <td class="o-1">O(1)</td>
+          <td>O(n+m)</td>
+          <td style="color:var(--text2);font-size:12px;">sparse graphs</td>
+        </tr>
+        <tr>
+          <td><strong>Adjacency Map ★</strong></td>
+          <td class="o-1">O(1) avg</td>
+          <td class="o-1">O(1) avg</td>
+          <td class="o-1">O(1)</td>
+          <td>O(n+m)</td>
+          <td style="color:var(--accent);font-size:12px;">best overall ("this is the way")</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="analogy">Edge List = just a pile of business cards. Adjacency Matrix = a giant grid (row = from, col = to). Adjacency List = each person has their own contact list. Adjacency Map = each person has a hash map of their contacts (fast lookup!).</div>
+
+  <hr class="divider">
+
+  <h3>Graph Search: DFS vs BFS</h3>
+  <div class="callout callout-info">
+    <strong>Core idea:</strong> Both explore all reachable vertices from a start vertex. The only difference is the data structure they use — this changes the ORDER they visit vertices.
+  </div>
+
+  <div class="compare-grid" style="margin-top:1rem;">
+    <div class="card card-accent-teal">
+      <p class="card-title teal">DFS — Depth First Search</p>
+      <p>Uses a <strong>Stack</strong> (or recursion)</p>
+      <p>Goes as <strong>deep</strong> as possible before backtracking</p>
+      <p>Like exploring a maze by always taking the first available turn</p>
+      <div class="algo" style="margin-top:0.75rem;">
+        <pre style="font-size:11px;"><span class="fn">dfs</span>(g, u):
+  mark u as visited
+  <span class="kw">for</span> each v adjacent to u:
+    <span class="kw">if</span> v not visited:
+      <span class="fn">dfs</span>(g, v)</pre>
+      </div>
+    </div>
+    <div class="card card-accent-yellow">
+      <p class="card-title yellow">BFS — Breadth First Search</p>
+      <p>Uses a <strong>Queue</strong></p>
+      <p>Explores all <strong>neighbors first</strong> before going deeper</p>
+      <p>Like ripples in a pond — visits level by level</p>
+      <div class="algo" style="margin-top:0.75rem;">
+        <pre style="font-size:11px;"><span class="fn">bfs</span>(g, s):
+  Q = queue, mark s, Q.enqueue(s)
+  <span class="kw">while</span> Q not empty:
+    u = Q.dequeue()
+    <span class="kw">for</span> each v adj to u:
+      <span class="kw">if</span> v not marked:
+        mark v, Q.enqueue(v)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="cheat-row"><span class="label">Time complexity (both)</span><span class="value o-nlogn">O(n + m)</span></div>
+    <div class="cheat-row"><span class="label">Space complexity (both)</span><span class="value o-n">O(n)</span></div>
+    <div class="cheat-row"><span class="label">BFS finds</span><span class="value" style="color:var(--text2);">shortest paths (unweighted)</span></div>
+    <div class="cheat-row"><span class="label">DFS finds</span><span class="value" style="color:var(--text2);">cycles, components, topological order</span></div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Connected Components & Strong Components</h3>
+
+  <div class="cards cards-2">
+    <div class="card card-accent-blue">
+      <p class="card-title blue">Connected Components (undirected)</p>
+      <p>A maximal set of vertices where you can get from any one to any other</p>
+      <p>Find them: run DFS/BFS, any vertex not yet visited is a new component root</p>
+      <p>Time: <strong>O(n + m)</strong></p>
+    </div>
+    <div class="card card-accent-purple">
+      <p class="card-title purple">Strong Components (digraphs)</p>
+      <p>Vertices u and v are <strong>strongly connected</strong> if you can reach v from u AND u from v</p>
+      <p>Algorithm: Kosaraju-Sharir — uses reverse post-order of the reversed graph</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ WEEK 11: DIGRAPHS ══════════════════ -->
+<div class="section" id="digraphs">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Digraph Algorithms</h2>
+    <span class="week-tag">Week 11</span>
+  </div>
+
+  <h3>DAGs & Cycle Detection</h3>
+
+  <div class="cards cards-2">
+    <div class="card card-accent-teal">
+      <p class="card-title teal">DAG — Directed Acyclic Graph</p>
+      <p>A directed graph with <strong>no directed cycles</strong></p>
+      <p>Why it matters: precedence-constrained scheduling (course prerequisites, project tasks) — a cycle means the problem is <strong>unsolvable</strong></p>
+      <div class="analogy" style="margin-top:0.75rem;">If course A requires course B and course B requires course A — you can never take either! That's a cycle making scheduling impossible.</div>
+    </div>
+    <div class="card card-accent-coral">
+      <p class="card-title coral">Cycle Detection with DFS</p>
+      <p>The trick: maintain a second set for vertices <strong>currently on the call stack</strong></p>
+      <p>If DFS reaches a vertex that's already on the current stack → you found a cycle!</p>
+      <p><code>known</code> set alone isn't enough — a vertex can be known but not on the current path</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Topological Sort</h3>
+  <div class="analogy">Ordering tasks so every prerequisite comes before the thing that needs it. Like getting dressed: underwear before pants, pants before shoes.</div>
+
+  <p style="font-size:14px;color:var(--text2);margin:0.75rem 0 1rem;">A <strong>topological sort</strong> of a DAG orders vertices so for every edge u→v, u comes before v. Two algorithms:</p>
+
+  <div class="cards cards-2">
+    <div class="card card-accent-yellow">
+      <p class="card-title yellow">Kahn's Algorithm (1962)</p>
+      <p>Based on <strong>in-degree</strong> (count of incoming edges)</p>
+      <ul class="steps">
+        <li><span class="step-n">1</span><span>Find all vertices with in-degree 0 (no prerequisites) → put in ready queue</span></li>
+        <li><span class="step-n">2</span><span>Pop a ready vertex, add to sort</span></li>
+        <li><span class="step-n">3</span><span>Decrease in-degree of its neighbors; if any hit 0, add them</span></li>
+        <li><span class="step-n">4</span><span>Repeat until done</span></li>
+      </ul>
+      <p style="margin-top:0.75rem;">If any vertices are skipped → graph has a cycle! Time: <strong>O(n + m)</strong></p>
+    </div>
+    <div class="card card-accent-purple">
+      <p class="card-title purple">Tarjan's Algorithm (1976)</p>
+      <p>Based on <strong>DFS post-order</strong></p>
+      <p>The reverse of DFS post-order traversal is a valid topological sort — one of the most elegant results in CS!</p>
+      <p>Time: <strong>O(n + m)</strong>, Space: O(n)</p>
+    </div>
+  </div>
+
+  <div class="algo">
+    <p class="algo-label">Kahn's Algorithm Pseudocode</p>
+    <pre><span class="fn">topologicalSort</span>(g):
+  inCount = Map()                    <span class="cm">// track in-degrees</span>
+  ready = Stack()
+  <span class="kw">for</span> vertex u <span class="kw">in</span> g:
+    inCount.put(u, g.inDegree(u))
+    <span class="kw">if</span> inCount[u] == <span class="num">0</span>: ready.push(u)   <span class="cm">// no prerequisites!</span>
+
+  result = List()
+  <span class="kw">while</span> not ready.isEmpty():
+    u = ready.pop()
+    result.addLast(u)
+    <span class="kw">for</span> edge (u, v) <span class="kw">in</span> g.outgoing(u):
+      inCount[v] -= <span class="num">1</span>
+      <span class="kw">if</span> inCount[v] == <span class="num">0</span>: ready.push(v)
+
+  <span class="kw">return</span> result    <span class="cm">// incomplete if graph has a cycle</span></pre>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Dijkstra's Algorithm — Shortest Paths</h3>
+  <div class="analogy">Imagine you're at point A and want the cheapest flight to all other cities. You always book the cheapest available flight next, updating your estimates as you discover better routes.</div>
+
+  <div class="callout">
+    <strong>Important constraint:</strong> Dijkstra only works on graphs with <strong>non-negative edge weights</strong>. Negative weights break the "greedy" assumption. Use Bellman-Ford for graphs with negative weights.
+  </div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-teal">
+      <p class="card-title teal">Data Structures Needed</p>
+      <p><strong>D (map):</strong> best known distance from source s to each vertex v. Start: D[s]=0, all others=∞</p>
+      <p><strong>Q (adaptable priority queue):</strong> vertices keyed by their current distance. Always pulls the vertex with minimum distance next</p>
+    </div>
+    <div class="card card-accent-green">
+      <p class="card-title green">The Algorithm</p>
+      <ul class="steps">
+        <li><span class="step-n">1</span><span>Pull vertex u with smallest D[u] from Q</span></li>
+        <li><span class="step-n">2</span><span>For each neighbor v of u: if D[u] + weight(u,v) &lt; D[v], update D[v] ("relax the edge")</span></li>
+        <li><span class="step-n">3</span><span>Update v's key in Q</span></li>
+        <li><span class="step-n">4</span><span>Repeat until Q is empty</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="algo">
+    <p class="algo-label">Dijkstra's Algorithm Pseudocode</p>
+    <pre><span class="fn">dijkstra</span>(g, s):
+  D = Map()                          <span class="cm">// distances</span>
+  Q = AdaptablePQ()                  <span class="cm">// adaptable priority queue</span>
+  <span class="kw">for</span> each vertex v <span class="kw">in</span> g:
+    D[v] = infinity
+    Q.insert(infinity, v)
+  D[s] = <span class="num">0</span>; Q.replaceKey(s, <span class="num">0</span>)
+
+  <span class="kw">while</span> not Q.isEmpty():
+    u = Q.removeMin()                <span class="cm">// visit closest unvisited vertex</span>
+    <span class="kw">for</span> each edge (u, v) <span class="kw">in</span> g.outgoing(u):
+      newDist = D[u] + weight(u, v)
+      <span class="kw">if</span> newDist < D[v]:             <span class="cm">// found a better path!</span>
+        D[v] = newDist
+        Q.replaceKey(v, newDist)     <span class="cm">// update PQ</span>
+
+  <span class="kw">return</span> D                          <span class="cm">// shortest distances from s</span></pre>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="cheat-row"><span class="label">Time complexity (with heap PQ)</span><span class="value o-nlogn">O((n + m) log n)</span></div>
+    <div class="cheat-row"><span class="label">Space complexity</span><span class="value o-n">O(n)</span></div>
+    <div class="cheat-row"><span class="label">Works with negative weights?</span><span class="value"><span class="badge badge-no">NO</span></span></div>
+    <div class="cheat-row"><span class="label">Greedy? Yes — always relaxes cheapest vertex next</span><span class="value" style="color:var(--green);">✓ correct for non-neg weights</span></div>
+  </div>
+
+  <div class="callout callout-warn">
+    <strong>Bellman-Ford (bonus):</strong> Handles negative weights. Relaxes ALL edges, n-1 times. Time: O(nm). If any edge is still "eligible" after n passes → negative cycle exists (shortest path is -∞).
+  </div>
+</div>
+
+<!-- ══════════════════ WEEK 12: MST ══════════════════ -->
+<div class="section" id="mst">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Minimum Spanning Trees</h2>
+    <span class="week-tag">Week 12</span>
+  </div>
+
+  <h3>What's a Spanning Tree? What's Minimum?</h3>
+
+  <div class="cards cards-2">
+    <div class="card card-accent-teal">
+      <p class="card-title teal">Spanning Tree</p>
+      <p>A subgraph of G that: (1) includes <strong>all vertices</strong>, (2) is <strong>connected</strong>, (3) has <strong>no cycles</strong></p>
+      <p>A spanning tree of n vertices always has exactly <strong>n–1 edges</strong></p>
+    </div>
+    <div class="card card-accent-yellow">
+      <p class="card-title yellow">Minimum Spanning Tree (MST)</p>
+      <p>The spanning tree with the <strong>smallest total edge weight</strong></p>
+      <p>Applications: cheapest network to connect all locations (power grid, internet cables, roads)</p>
+    </div>
+  </div>
+
+  <div class="analogy">You want to connect 10 cities with phone lines. You don't need a direct line between every pair — just enough lines so every city is reachable (spanning tree). The MST gives you the cheapest way to do it.</div>
+
+  <hr class="divider">
+
+  <h3>The Cut Property — Why Greedy Works</h3>
+
+  <div class="callout callout-info">
+    <strong>Cut Property:</strong> For any cut of the graph (splitting vertices into two groups), the minimum-weight crossing edge MUST be part of an MST.
+    <br><br>This is the mathematical foundation for BOTH Prim-Jarnik and Kruskal's. If you always pick the cheapest crossing edge, you'll always end up with an MST.
+  </div>
+
+  <hr class="divider">
+
+  <h3>Prim-Jarnik Algorithm</h3>
+  <div class="analogy">Start with one city. Always extend your network by adding the cheapest connection to a new city. Grow the tree one vertex at a time.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-coral">
+      <p class="card-title coral">The Idea (Eager Version)</p>
+      <ul class="steps">
+        <li><span class="step-n">1</span><span>Start with any vertex s. D[s]=0, all others D=∞</span></li>
+        <li><span class="step-n">2</span><span>Pull vertex u with min D[u] from priority queue</span></li>
+        <li><span class="step-n">3</span><span>Add u's best edge to the MST</span></li>
+        <li><span class="step-n">4</span><span>For each neighbor v: if edge(u,v) is cheaper than D[v], update D[v]</span></li>
+        <li><span class="step-n">5</span><span>Repeat until all vertices added</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <p class="card-title blue">Key Data Structures</p>
+      <p><strong>T:</strong> list of MST edges built so far</p>
+      <p><strong>D:</strong> map of cheapest known connection cost to each vertex</p>
+      <p><strong>E:</strong> map of cheapest known edge to each vertex</p>
+      <p><strong>Q:</strong> adaptable priority queue of unvisited vertices, keyed by D values</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="cheat-row"><span class="label">Space complexity</span><span class="value o-n">O(n)</span></div>
+    <div class="cheat-row"><span class="label">Time complexity (eager, heap PQ)</span><span class="value o-nlogn">O(m log n)</span></div>
+    <div class="cheat-row"><span class="label">Time complexity (lazy version)</span><span class="value o-nlogn">O(m log m)</span></div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Kruskal's Algorithm</h3>
+  <div class="analogy">Sort ALL roads by cost. Keep adding the cheapest road that doesn't create a loop. You'll end up connecting all cities with the cheapest possible network.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-purple">
+      <p class="card-title purple">The Steps</p>
+      <ul class="steps">
+        <li><span class="step-n">1</span><span>Sort all edges by weight (use a priority queue)</span></li>
+        <li><span class="step-n">2</span><span>Start with n singleton trees (one per vertex)</span></li>
+        <li><span class="step-n">3</span><span>Pull cheapest edge e(u, v)</span></li>
+        <li><span class="step-n">4</span><span>If u and v are in different trees → add e, merge the trees</span></li>
+        <li><span class="step-n">5</span><span>If they're in the same tree → skip (would create a cycle)</span></li>
+        <li><span class="step-n">6</span><span>Repeat until n–1 edges added</span></li>
+      </ul>
+    </div>
+    <div class="card card-accent-orange">
+      <p class="card-title orange">Complexity</p>
+      <p>Space: <strong>O(m)</strong> — priority queue stores all edges</p>
+      <p>Time: <strong>O(m log m)</strong> — dominated by sorting all m edges</p>
+      <p>Needs a <strong>Union-Find</strong> structure to efficiently check if two vertices are connected</p>
+    </div>
+  </div>
+
+  <div class="algo">
+    <p class="algo-label">Kruskal's Algorithm Pseudocode</p>
+    <pre><span class="fn">kruskalMST</span>(g):
+  Q = PriorityQueue(g.edges())   <span class="cm">// all edges sorted by weight</span>
+  T = List()                      <span class="cm">// MST edges</span>
+  forest = Partition()            <span class="cm">// Union-Find structure</span>
+  <span class="cm">// initialize: one cluster per vertex</span>
+
+  <span class="kw">while</span> not Q.isEmpty() <span class="kw">and</span> T.size() < n-<span class="num">1</span>:
+    e(u, v) = Q.deleteMin()       <span class="cm">// cheapest edge</span>
+    <span class="kw">if</span> forest.find(u) != forest.find(v):   <span class="cm">// different components?</span>
+      T.add(e)
+      forest.union(u, v)          <span class="cm">// merge the two components</span>
+
+  <span class="kw">return</span> T</pre>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Union-Find (Partition) Data Structure</h3>
+  <div class="analogy">Imagine groups of friends. <code>find(x)</code> tells you which group x belongs to. <code>union(x, y)</code> merges x's group and y's group into one. Implemented as "up-trees" — each node points to its group's root.</div>
+
+  <div class="cards cards-2" style="margin-top:1rem;">
+    <div class="card card-accent-green">
+      <p class="card-title green">Operations</p>
+      <p><code>makeCluster(e)</code> — create a singleton cluster for e</p>
+      <p><code>find(p)</code> — traverse parent links to find root (cluster ID)</p>
+      <p><code>union(p, q)</code> — merge: smaller tree's root becomes child of larger tree's root</p>
+    </div>
+    <div class="card card-accent-teal">
+      <p class="card-title teal">Complexity</p>
+      <p>Space: <strong>O(n)</strong></p>
+      <p>Time per <code>find</code>/<code>union</code>: <strong>O(log n)</strong></p>
+      <p>Why? Union-by-size ensures tree height ≤ log n (proof by induction: merging a tree into a bigger tree at least doubles the size)</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Prim-Jarnik vs. Kruskal</h3>
+  <div class="card">
+    <div class="cheat-row"><span class="label">Both are greedy algorithms</span><span class="value" style="color:var(--green);">✓ both provably correct</span></div>
+    <div class="cheat-row"><span class="label">Similar complexity</span><span class="value o-nlogn">O(m log n) vs O(m log m)</span></div>
+    <div class="cheat-row"><span class="label">Disconnected graphs</span><span class="value" style="color:var(--text2);">Kruskal → MSF; Prim → one MST</span></div>
+    <div class="cheat-row"><span class="label">In practice</span><span class="value" style="color:var(--text2);">Prim usually faster (simpler inner loop)</span></div>
+    <div class="cheat-row"><span class="label">Open question</span><span class="value" style="color:var(--purple);">can we do MST in O(m)? Unknown!</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════ CHEAT SHEET ══════════════════ -->
+<div class="section" id="cheatsheet">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Cheat Sheet</h2>
+    <span class="week-tag">All Weeks</span>
+  </div>
+
+  <h3>Complexity Summary — All Algorithms</h3>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="complexity-table" style="margin:0;">
+      <thead>
+        <tr><th>Algorithm</th><th>Time</th><th>Space</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Merge Sort</td><td class="o-nlogn">O(n log n)</td><td>O(n)</td><td style="color:var(--text2);font-size:12px;">always, stable, not in-place</td></tr>
+        <tr><td>Quicksort</td><td class="o-nlogn">O(n log n) avg</td><td>O(log n)</td><td style="color:var(--text2);font-size:12px;">O(n²) worst, in-place, unstable</td></tr>
+        <tr><td>Radix Sort</td><td class="o-n">O(wn)</td><td>O(n+R)</td><td style="color:var(--text2);font-size:12px;">O(n) if w constant, stable</td></tr>
+        <tr><td>DFS / BFS</td><td class="o-nlogn">O(n + m)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">graph traversal</td></tr>
+        <tr><td>Kahn's Topo Sort</td><td class="o-nlogn">O(n + m)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">detects cycles if incomplete</td></tr>
+        <tr><td>Tarjan's Topo Sort</td><td class="o-nlogn">O(n + m)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">DFS post-order reverse</td></tr>
+        <tr><td>Dijkstra's</td><td class="o-nlogn">O((n+m) log n)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">non-negative weights only</td></tr>
+        <tr><td>Bellman-Ford</td><td class="o-n2">O(nm)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">handles negative weights</td></tr>
+        <tr><td>Prim-Jarnik (eager)</td><td class="o-nlogn">O(m log n)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">MST, greedy, adaptable PQ</td></tr>
+        <tr><td>Kruskal's</td><td class="o-nlogn">O(m log m)</td><td>O(m)</td><td style="color:var(--text2);font-size:12px;">MST, Union-Find, sort edges</td></tr>
+        <tr><td>Union-Find (find/union)</td><td class="o-logn">O(log n)</td><td class="o-n">O(n)</td><td style="color:var(--text2);font-size:12px;">up-tree with union by size</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:2rem;">Graph Representation Trade-offs</h3>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="complexity-table" style="margin:0;">
+      <thead>
+        <tr><th>Representation</th><th>getEdge</th><th>outgoingEdges</th><th>insertVertex</th><th>Space</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Edge List</td><td class="o-n2">O(m)</td><td class="o-n2">O(m)</td><td class="o-1">O(1)</td><td>O(n+m)</td></tr>
+        <tr><td>Adj. Matrix</td><td class="o-1">O(1)</td><td class="o-n">O(n)</td><td class="o-n2">O(n²)</td><td class="o-n2">O(n²)</td></tr>
+        <tr><td>Adj. List</td><td>O(deg)</td><td>O(deg)</td><td class="o-1">O(1)</td><td>O(n+m)</td></tr>
+        <tr><td>Adj. Map ★</td><td class="o-1">O(1)*</td><td>O(deg)</td><td class="o-1">O(1)</td><td>O(n+m)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:2rem;">Must-Know Definitions</h3>
+  <div class="cards cards-2">
+    <div class="card">
+      <div class="cheat-row"><span class="label">DAG</span><span class="value" style="color:var(--text2);">Directed Acyclic Graph</span></div>
+      <div class="cheat-row"><span class="label">Topological Sort</span><span class="value" style="color:var(--text2);">linear order where u→v means u before v</span></div>
+      <div class="cheat-row"><span class="label">Spanning Tree</span><span class="value" style="color:var(--text2);">acyclic subgraph with all vertices</span></div>
+      <div class="cheat-row"><span class="label">MST</span><span class="value" style="color:var(--text2);">spanning tree of minimum total weight</span></div>
+      <div class="cheat-row"><span class="label">Cut</span><span class="value" style="color:var(--text2);">partition of vertices into 2 sets</span></div>
+      <div class="cheat-row"><span class="label">Cut Property</span><span class="value" style="color:var(--text2);">min crossing edge → in MST</span></div>
+    </div>
+    <div class="card">
+      <div class="cheat-row"><span class="label">Stable sort</span><span class="value" style="color:var(--text2);">equal elements keep original order</span></div>
+      <div class="cheat-row"><span class="label">In-place sort</span><span class="value" style="color:var(--text2);">no auxiliary array needed</span></div>
+      <div class="cheat-row"><span class="label">Greedy algorithm</span><span class="value" style="color:var(--text2);">always takes locally optimal step</span></div>
+      <div class="cheat-row"><span class="label">Relax edge</span><span class="value" style="color:var(--text2);">update distance if shorter path found</span></div>
+      <div class="cheat-row"><span class="label">Eligible edge</span><span class="value" style="color:var(--text2);">could still improve shortest path</span></div>
+      <div class="cheat-row"><span class="label">Strong component</span><span class="value" style="color:var(--text2);">mutually reachable vertices in digraph</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2rem;">Common Exam Pitfalls</h3>
+  <div class="cards">
+    <div class="card card-accent-coral">
+      <p class="card-title coral">Watch Out For These!</p>
+      <p><strong>Dijkstra with negative weights</strong> — it will give wrong answers. Must use Bellman-Ford instead.</p>
+      <p style="margin-top:0.5rem;"><strong>Radix Sort complexity</strong> — O(wn), NOT O(n). Only becomes O(n) when w is constant.</p>
+      <p style="margin-top:0.5rem;"><strong>Quicksort worst case</strong> — O(n²) happens when pivot is always the smallest or largest element (e.g., already sorted array).</p>
+      <p style="margin-top:0.5rem;"><strong>Cycle detection in digraphs</strong> — the <code>known</code> set alone isn't enough; you need a separate "on current stack" set.</p>
+      <p style="margin-top:0.5rem;"><strong>Kahn's algorithm detecting cycles</strong> — if topological sort doesn't include all n vertices, a cycle exists.</p>
+    </div>
+    <div class="card card-accent-green">
+      <p class="card-title green">Key Insights to Remember</p>
+      <p><strong>O(n log n) is optimal</strong> for comparison-based sorting — proven by decision tree argument.</p>
+      <p style="margin-top:0.5rem;"><strong>DFS uses Stack, BFS uses Queue</strong> — this single difference determines the traversal order.</p>
+      <p style="margin-top:0.5rem;"><strong>Both Prim and Kruskal are greedy</strong> and correct because of the Cut Property.</p>
+      <p style="margin-top:0.5rem;"><strong>Union-Find height ≤ log n</strong> because union always attaches the smaller tree to the larger tree.</p>
+      <p style="margin-top:0.5rem;"><strong>DFS post-order reverse = topological sort</strong> (Tarjan's insight).</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const btns = document.querySelectorAll('.nav-btn');
+    const labels = ['sorting', 'graphs', 'digraphs', 'mst', 'cheatsheet'];
+    btns[labels.indexOf(id)].classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+</body>
+</html>
